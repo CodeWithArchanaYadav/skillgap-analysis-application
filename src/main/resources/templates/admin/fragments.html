@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<body>
+<aside class="sidebar admin-sidebar" th:fragment="adminsidebar(active)">
+    <a class="brand" th:href="@{/admin/dashboard}">
+        <span style="background: linear-gradient(135deg,#ff7385,#ffcc66)">AD</span>
+        <strong>Admin Panel</strong>
+    </a>
+    <nav class="nav">
+        <a th:classappend="${active == 'dashboard'} ? 'active'" th:href="@{/admin/dashboard}">🏠 Dashboard</a>
+        <a th:classappend="${active == 'users'} ? 'active'" th:href="@{/admin/users}">👥 Users</a>
+        <a th:classappend="${active == 'candidates'} ? 'active'" th:href="@{/admin/candidates}">🏆 Top Candidates</a>
+        <a th:classappend="${active == 'analytics'} ? 'active'" th:href="@{/admin/analytics}">📊 Analytics</a>
+    </nav>
+    <div style="margin-top:auto">
+        <form th:action="@{/logout}" method="post">
+            <button class="btn danger" type="submit" style="width:100%">Logout</button>
+        </form>
+    </div>
+</aside>
+</body>
+</html>

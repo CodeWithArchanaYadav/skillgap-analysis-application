@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Login | SkillGap Fusion</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="stylesheet" th:href="@{/css/admin.css}">
+</head>
+<body class="auth-page">
+<main class="auth-card">
+    <section>
+        <p class="eyebrow">SkillGap Fusion</p>
+        <h1>Skill Gap & Career Analysis</h1>
+        <p class="muted">Analyze your skills, upload your resume, and get a personalized career roadmap powered by Java and Spring Boot.</p>
+    </section>
+    <form class="auth-form" th:action="@{/login}" method="post">
+        <h2>Login</h2>
+        <p class="message" th:if="${param.error}">Invalid email or password.</p>
+        <p class="message" th:if="${param.logout}">You have been logged out.</p>
+        <p class="message" th:if="${param.registered}" style="color:var(--ok)">Account created! Please login.</p>
+        <label>Email Address<input name="username" id="email" type="email" placeholder="Enter your Email Address" autocomplete="new-password" required></label>
+        <label>Password<input name="password" id="password" type="password" placeholder="Enter your Password" autocomplete="new-password" required></label>
+        <button class="btn primary" type="submit">Login</button>
+        <a class="btn" th:href="@{/signup}">Create Account</a>
+        <div style="margin-top:12px;padding:10px 12px;background:var(--soft);border-radius:var(--radius);border:1px solid var(--line)">
+            <p class="muted" style="font-size:.8rem;margin:0 0 4px"><strong>Demo User:</strong> demo@skillgap.local / Skill@12345</p>
+            <p class="muted" style="font-size:.8rem;margin:0"><strong>Admin:</strong> admin@skillgap.local / Admin@12345</p>
+        </div>
+    </form>
+</main>
+</body>
+</html>

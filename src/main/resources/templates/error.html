@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Error | SkillGap Fusion</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body class="auth-page">
+<main class="auth-card" style="text-align:center;max-width:520px">
+    <div style="font-size:3rem;margin-bottom:12px">⚠️</div>
+    <h1 th:text="${errorTitle ?: 'Error'}">Error</h1>
+    <p class="muted" th:text="${errorMessage ?: 'An unexpected error occurred. Please try again.'}">Error message</p>
+
+    <!-- Database hint -->
+    <div th:if="${errorTitle != null and #strings.contains(errorTitle,'Database')}"
+         style="background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:14px;margin:16px 0;text-align:left">
+        <p style="font-size:.88rem;margin:0 0 8px"><strong>💡 Quick fix:</strong></p>
+        <p style="font-size:.85rem;margin:0;color:var(--muted)">Make sure MySQL is running on port 3306 and the database
+            <code>skillgap_java_app</code> is accessible. Or switch to H2 in-memory mode by editing
+            <code>application.properties</code>.</p>
+    </div>
+
+    <details th:if="${errorMessage != null and #strings.length(errorMessage) > 60}"
+             style="margin:14px 0;text-align:left">
+        <summary class="muted" style="cursor:pointer;font-size:.85rem">Show technical details</summary>
+        <pre style="font-size:.78rem;overflow-x:auto;margin-top:8px;padding:10px;background:var(--panel);border-radius:6px"
+             th:text="${errorMessage}"></pre>
+    </details>
+
+    <div style="margin-top:24px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+        <a class="btn primary" href="javascript:history.back()">← Go Back</a>
+        <a class="btn" th:href="@{/dashboard}">Dashboard</a>
+        <a class="btn" th:href="@{/}">Home</a>
+    </div>
+</main>
+</body>
+</html>

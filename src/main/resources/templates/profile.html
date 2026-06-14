@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Profile | SkillGap Fusion</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<main class="app">
+    <aside th:replace="~{fragments :: sidebar('profile')}"></aside>
+    <section class="content">
+        <header th:replace="~{fragments :: topbar('My Profile')}"></header>
+
+        <!-- Welcome Banner -->
+        <div class="welcome-banner">
+            <div>
+                <p class="eyebrow">Welcome Back</p>
+                <h2 th:text="'Welcome to SkillGap Fusion, ' + ${profile.name} + '!'">Welcome!</h2>
+                <p class="muted">Complete your career analysis setup below to get your personalized skill gap report.</p>
+            </div>
+        </div>
+
+        <!-- Profile Info -->
+        <section class="grid-2" style="margin-top:18px">
+            <article class="panel">
+                <h2>Account Details</h2>
+                <div class="profile-list">
+                    <p><span class="muted">Full Name</span><strong th:text="${profile.name}">Name</strong></p>
+                    <p><span class="muted">Email</span><strong th:text="${profile.email}">Email</strong></p>
+                    <p><span class="muted">Password</span><strong th:text="${profile.passwordHash}">••••••••</strong></p>
+                    <p><span class="muted">Role</span><span class="chip" th:text="${profile.role ?: 'USER'}">USER</span></p>
+                    <p><span class="muted">Profile Status</span><span class="chip good">Active</span></p>
+                </div>
+            </article>
+            <article class="panel">
+                <h2>Activity Summary</h2>
+                <section class="metrics compact-metrics">
+                    <article class="metric">
+                        <span class="muted">Candidates</span>
+                        <strong th:text="${#lists.size(candidates)}">0</strong>
+                        <small class="muted">Created by this profile</small>
+                    </article>
+                    <article class="metric">
+                        <span class="muted">Saved Scans</span>
+                        <strong th:text="${#lists.size(history)}">0</strong>
+                        <small class="muted">Resume and job scans</small>
+                    </article>
+                </section>
+                <p class="empty-state" th:if="${#lists.isEmpty(candidates) && #lists.isEmpty(history)}">
+                    No activity yet. Complete your career setup to get started.
+                </p>
+            </article>
+        </section>
+
+        <!-- Career Analysis Setup -->
+        <article class="panel" style="margin-top:18px">
+            <h2>Career Analysis Setup</h2>
+            <p class="muted" style="margin-bottom:18px">Follow the steps below to configure your career analysis.</p>
+
+            <div class="setup-steps">
+                <!-- Step 1: Select Role -->
+                <div class="setup-step">
+                    <div class="step-header">
+                        <span class="step-num">1</span>
+                        <h3>Select Career Role</h3>
+                    </div>
+                    <form th:action="@{/profile/setup}" method="post" id="setupForm">
+                        <label style="margin-bottom:10px;display:block">
+                            Choose your target role:
+                            <select name="careerRole" id="careerRoleSelect" style="margin-top:6px;width:100%;max-width:420px"
+                                    onchange="document.getElementById('saveRoleBtn').disabled = (this.value === '')">
+                                <option value="" disabled selected>Select a Role</option>
+                                <option th:each="r : ${roles}" th:value="${r}" th:text="${r}"
+                                        th:selected="${r == role}">Role</option>
+                            </select>
+                        </label>
+                    </form>
+                </div>
+
+                <!-- Step 2: Required Skills -->
+                <div class="setup-step">
+                    <div class="step-header">
+                        <span class="step-num">2</span>
+                        <h3>Required Skills for Your Role</h3>
+                    </div>
+                    <p class="muted" style="font-size:.88rem">Skills below are pre-loaded based on your selected role.</p>
+                    <div class="chips" style="margin-top:8px">
+                        <span class="chip" th:each="s : ${skills}" th:text="${s.name}">Skill</span>
+                        <span class="chip muted" th:if="${#lists.isEmpty(skills)}">Select a role to see required skills</span>
+                    </div>
+                </div>
+
+                <!-- Step 3: Upload Resume -->
+                <div class="setup-step">
+                    <div class="step-header">
+                        <span class="step-num">3</span>
+                        <h3>Upload Your Resume</h3>
+                    </div>
+                    <p class="muted" style="font-size:.88rem">Accepted formats: PDF, DOC, DOCX (max 8 MB)</p>
+                    <a class="btn primary" th:href="@{/resume}" style="display:inline-block;margin-top:8px">Go to Resume Upload →</a>
+                </div>
+
+                <!-- Step 4: Generate Analysis -->
+                <div class="setup-step">
+                    <div class="step-header">
+                        <span class="step-num">4</span>
+                        <h3>Generate Analysis</h3>
+                    </div>
+                    <p class="muted" style="font-size:.88rem">After uploading, generate a skill gap analysis and view your dashboard.</p>
+                    <div style="display:flex;gap:10px;margin-top:8px;flex-wrap:wrap">
+                        <button class="btn primary" id="saveRoleBtn" type="submit" form="setupForm"
+                                th:disabled="${role == null or role.isEmpty()}">Save Role &amp; Continue</button>
+                        <a class="btn" th:href="@{/dashboard}">View Dashboard →</a>
+                    </div>
+                </div>
+            </div>
+        </article>
+
+        <!-- Scan History -->
+        <article class="panel" style="margin-top:18px" th:if="${!#lists.isEmpty(history)}">
+            <h2>Recent Scan Activity</h2>
+            <div class="stack">
+                <div class="item" th:each="record : ${history}">
+                    <strong th:text="${record.analysisType + ' | ' + record.matchPercent + '% match'}">Scan</strong>
+                    <p class="muted" th:text="${record.targetRole + ' | ' + record.createdAt}">Role</p>
+                </div>
+            </div>
+        </article>
+    </section>
+</main>
+<script th:src="@{/js/app.js}"></script>
+</body>
+</html>

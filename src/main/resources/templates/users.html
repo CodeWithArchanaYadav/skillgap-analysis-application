@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Users | SkillGap Java</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<main class="app">
+    <aside th:replace="~{fragments :: sidebar('users')}"></aside>
+    <section class="content">
+        <header th:replace="~{fragments :: topbar('Candidate Users')}"></header>
+        <section class="panel">
+            <form class="form-line" th:action="@{/users/add}" method="post">
+                <label>Name<input name="name" placeholder="Type candidate name here" required></label>
+                <label>Skills<input name="skillsText" placeholder="Type skills here, e.g. Java, MySQL, Spring" required></label>
+                <button class="btn primary" type="submit">Add Candidate</button>
+            </form>
+            <p class="empty-state" th:if="${#lists.isEmpty(candidates)}">No candidates added yet. Use the form above to create your first candidate record.</p>
+            <div class="stack">
+                <div class="candidate-row" th:each="candidate : ${candidates}">
+                    <div>
+                        <strong th:text="${candidate.name}">Name</strong>
+                        <p class="muted" th:text="${candidate.targetRole + ' | ' + candidate.skills}">Skills</p>
+                    </div>
+                    <span class="chip good" th:text="${candidate.score + '%'}">0%</span>
+                    <form th:action="@{/users/delete/{id}(id=${candidate.id})}" method="post">
+                        <button class="btn danger" data-confirm="Delete this candidate?" type="submit">Delete</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </section>
+</main>
+<script th:src="@{/js/app.js}"></script>
+</body>
+</html>

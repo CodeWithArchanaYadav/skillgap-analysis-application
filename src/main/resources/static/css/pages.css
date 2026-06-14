@@ -1,0 +1,159 @@
+.auth-page {
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    padding: 24px;
+}
+
+.auth-card {
+    width: min(940px, 100%);
+    display: grid;
+    grid-template-columns: 1.1fr .9fr;
+    gap: 24px;
+    padding: 32px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: color-mix(in srgb, var(--panel) 86%, transparent);
+    box-shadow: var(--shadow);
+}
+
+.auth-card h1 {
+    margin: 0 0 12px;
+    font-size: clamp(2rem, 5vw, 4.5rem);
+    line-height: .95;
+}
+
+.auth-form {
+    display: grid;
+    gap: 13px;
+}
+
+.metrics {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+    margin-bottom: 14px;
+}
+
+.metric {
+    min-height: 120px;
+    display: grid;
+    gap: 8px;
+}
+
+.metric strong {
+    font-size: 2.1rem;
+}
+
+.skill-row {
+    display: grid;
+    grid-template-columns: 1.4fr .8fr .8fr auto auto;
+    gap: 10px;
+    align-items: center;
+}
+
+.candidate-row {
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    gap: 10px;
+    align-items: center;
+}
+
+.job-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.profile-list {
+    display: grid;
+    gap: 12px;
+}
+
+.profile-list p {
+    display: grid;
+    gap: 4px;
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+.compact-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-bottom: 0;
+}
+
+/* ── Dashboard Chart Grid ──────────────────────────────── */
+.dashboard-chart-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+}
+
+.chart-card {
+    height: 320px;
+    max-height: 320px;
+    display: flex;
+    flex-direction: column;
+}
+
+.chart-card h2 {
+    margin-bottom: 10px;
+    flex-shrink: 0;
+}
+
+/* Doughnut / gauge charts — centered square container */
+.chart-center-wrap {
+    position: relative;
+    width: 220px;
+    height: 220px;
+    margin: auto;
+    flex: 1;
+    max-height: 220px;
+}
+
+.chart-center-label {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+}
+
+.chart-center-label strong {
+    font-size: 1.6rem;
+    line-height: 1;
+}
+
+.chart-center-label span {
+    font-size: .75rem;
+    color: var(--muted);
+    margin-top: 3px;
+}
+
+/* Bar chart container */
+.chart-container {
+    position: relative;
+    height: 220px;
+    width: 100%;
+    flex: 1;
+}
+
+/* Mobile: stack to single column */
+@media (max-width: 768px) {
+    .dashboard-chart-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .chart-card {
+        height: auto;
+        max-height: none;
+    }
+
+    .chart-center-wrap {
+        width: 180px;
+        height: 180px;
+        max-height: 180px;
+    }
+}

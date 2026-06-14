@@ -1,0 +1,817 @@
+﻿<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SkillGap Analysis</title>
+
+    <link rel="stylesheet"
+          th:href="@{/css/home.css}">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+
+<body>
+
+<!-- ================= NAVBAR ================= -->
+
+<nav class="navbar">
+
+    <div class="logo-area">
+
+        <div class="logo-icon">
+            SG
+        </div>
+
+        <div class="logo-text">
+            <h2>SkillGap</h2>
+            <span>ANALYSIS</span>
+        </div>
+
+    </div>
+
+    <div class="nav-links">
+
+        <a href="#">Home</a>
+        <a href="#features">Features</a>
+        <a href="#how">How It Works</a>
+        <a href="#roles">Roles</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+
+    </div>
+
+    <div class="nav-buttons">
+
+        <a th:href="@{/login}"
+           class="login-btn">
+            Login
+        </a>
+
+        <a th:href="@{/signup}"
+           class="register-btn">
+            Create Account
+        </a>
+
+    </div>
+
+</nav>
+
+<!-- ================= HERO ================= -->
+
+<section class="hero">
+
+    <div class="hero-left">
+
+        <div class="badge">
+            AI-Powered Skill Gap Analysis
+        </div>
+
+        <h1>
+
+            Discover Your Skill Gaps
+            <br>
+
+            Build Your
+            <span>Future.</span>
+
+        </h1>
+
+        <p>
+
+            SkillGap Analysis helps students and
+            professionals identify missing skills,
+            improve job readiness and achieve their
+            dream career goals through intelligent
+            analysis and personalized career roadmaps.
+
+        </p>
+
+        <div class="hero-features">
+
+            <span>
+                <i class="fa-solid fa-circle-check"></i>
+                Skill Gap Analysis
+            </span>
+
+            <span>
+                <i class="fa-solid fa-circle-check"></i>
+                Resume Analysis
+            </span>
+
+            <span>
+                <i class="fa-solid fa-circle-check"></i>
+                Career Roadmap
+            </span>
+
+            <span>
+                <i class="fa-solid fa-circle-check"></i>
+                Job Match Score
+            </span>
+
+        </div>
+
+        <div class="hero-buttons">
+
+            <a th:href="@{/signup}"
+               class="primary-btn">
+
+                Get Started Free
+
+                <i class="fa-solid fa-arrow-right"></i>
+
+            </a>
+
+            <a href="https://www.youtube.com/watch?v=dQw4w9WgXcQ"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="secondary-btn">
+
+                <i class="fa-solid fa-play"></i>
+
+                Watch Demo
+
+            </a>
+
+        </div>
+
+    </div>
+
+    <!-- DASHBOARD PREVIEW -->
+
+    <div class="hero-right">
+
+        <div class="dashboard-preview">
+
+            <img
+                    src="/images/dashboard-preview.svg"
+                    alt="Dashboard Preview">
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ================= STATS ================= -->
+
+<section class="stats-section">
+
+    <div class="stat-card">
+
+        <div class="stat-icon">
+            <i class="fa-solid fa-users"></i>
+        </div>
+
+        <div>
+
+            <h2>500+</h2>
+
+            <p>Students Analyzed</p>
+
+        </div>
+
+    </div>
+
+    <div class="stat-card">
+
+        <div class="stat-icon">
+            <i class="fa-solid fa-briefcase"></i>
+        </div>
+
+        <div>
+
+            <h2>50+</h2>
+
+            <p>Career Roles</p>
+
+        </div>
+
+    </div>
+
+    <div class="stat-card">
+
+        <div class="stat-icon">
+            <i class="fa-solid fa-chart-column"></i>
+        </div>
+
+        <div>
+
+            <h2>1000+</h2>
+
+            <p>Skills Mapped</p>
+
+        </div>
+
+    </div>
+
+    <div class="stat-card">
+
+        <div class="stat-icon">
+            <i class="fa-solid fa-star"></i>
+        </div>
+
+        <div>
+
+            <h2>95%</h2>
+
+            <p>User Satisfaction</p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ================= FEATURES ================= -->
+
+<section id="features" class="features-section">
+
+    <div class="section-title">
+
+        <span>FEATURES</span>
+
+        <h2>
+            Powerful Features For Career Growth
+        </h2>
+
+        <p>
+            Everything you need to analyze your skills,
+            improve your resume and achieve career success.
+        </p>
+
+    </div>
+
+    <div class="features-grid">
+
+        <div class="feature-card">
+
+            <div class="feature-icon">
+                <i class="fa-solid fa-chart-line"></i>
+            </div>
+
+            <h3>Skill Gap Analysis</h3>
+
+            <p>
+                Identify missing skills instantly and
+                understand what employers expect.
+            </p>
+
+        </div>
+
+        <div class="feature-card">
+
+            <div class="feature-icon">
+                <i class="fa-solid fa-file-lines"></i>
+            </div>
+
+            <h3>Resume Matching</h3>
+
+            <p>
+                Compare your resume against
+                industry requirements and target roles.
+            </p>
+
+        </div>
+
+        <div class="feature-card">
+
+            <div class="feature-icon">
+                <i class="fa-solid fa-bullseye"></i>
+            </div>
+
+            <h3>Career Readiness</h3>
+
+            <p>
+                Measure your preparation level
+                and improve your job readiness score.
+            </p>
+
+        </div>
+
+        <div class="feature-card">
+
+            <div class="feature-icon">
+                <i class="fa-solid fa-briefcase"></i>
+            </div>
+
+            <h3>Job Match Score</h3>
+
+            <p>
+                Find how closely your profile
+                matches your dream job role.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ================= HOW IT WORKS ================= -->
+
+<section id="how" class="how-section">
+
+    <div class="how-container">
+
+    <div class="section-title">
+        <span>PROCESS - </span>
+        <span>HOW IT WORKS</span>
+
+        <h2>
+            Simple Steps To Career Success
+        </h2>
+
+    </div>
+
+    <div class="steps-container">
+
+        <div class="step-card">
+
+            <div class="step-circle">
+                <i class="fa-solid fa-user-plus"></i>
+            </div>
+
+            <h3>Create Account</h3>
+
+            <p>
+                Sign up and create your
+                personal profile.
+            </p>
+
+        </div>
+
+        <div class="step-card">
+
+            <div class="step-circle">
+                <i class="fa-solid fa-bullseye"></i>
+            </div>
+
+            <h3>Select Target Role</h3>
+
+            <p>
+                Choose your desired role
+                and career path.
+            </p>
+
+        </div>
+
+        <div class="step-card">
+
+            <div class="step-circle">
+                <i class="fa-solid fa-file-arrow-up"></i>
+            </div>
+
+            <h3>Upload Resume</h3>
+
+            <p>
+                Upload your resume
+                or enter skills manually.
+            </p>
+
+        </div>
+
+        <div class="step-card">
+
+            <div class="step-circle">
+                <i class="fa-solid fa-chart-column"></i>
+            </div>
+
+            <h3>View Analysis Report</h3>
+
+            <p>
+                Get skill gaps,
+                roadmap and recommendations.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- Popular roles section-->
+ <!-- ================= ROLES ================= -->
+
+<section id="roles" class="roles-section">
+
+    <div class="section-title">
+
+        <span>POPULAR ROLES</span>
+
+        <h2>
+            Explore Career Opportunities
+        </h2>
+
+        <p>
+            Choose your target career and
+            analyze your readiness instantly.
+        </p>
+
+    </div>
+
+    <div class="roles-grid">
+
+        <div class="role-card">
+            <i class="fa-brands fa-java"></i>
+            <h3>Java Full Stack Developer</h3>
+        </div>
+
+        <div class="role-card">
+            <i class="fa-solid fa-shield-halved"></i>
+            <h3>Cybersecurity Analyst</h3>
+        </div>
+
+        <div class="role-card">
+            <i class="fa-solid fa-chart-pie"></i>
+            <h3>Data Analyst</h3>
+        </div>
+
+        <div class="role-card">
+            <i class="fa-solid fa-cloud"></i>
+            <h3>Cloud Engineer</h3>
+        </div>
+
+        <div class="role-card">
+            <i class="fa-solid fa-code"></i>
+            <h3>Frontend Developer</h3>
+        </div>
+
+        <div class="role-card">
+            <i class="fa-solid fa-robot"></i>
+            <h3>AI/ML Engineer</h3>
+        </div>
+
+
+    <div class="role-card">
+        <i class="fa-solid fa-network-wired"></i>
+        <h3>DevOps Engineer</h3>
+    </div>
+
+    <div class="role-card">
+        <i class="fa-solid fa-database"></i>
+        <h3>Database Developer</h3>
+    </div>
+
+    <div class="role-card">
+        <i class="fa-solid fa-bug"></i>
+        <h3>Software Tester</h3>
+    </div>
+
+    <div class="role-card">
+        <i class="fa-solid fa-mobile-screen"></i>
+        <h3>Mobile App Developer</h3>
+    </div>
+
+    <div class="role-card">
+        <i class="fa-solid fa-shield-halved"></i>
+        <h3>Secure Web Developer</h3>
+    </div>
+
+    <div class="role-card">
+        <i class="fa-solid fa-database"></i>
+        <h3>Database Application Developer</h3>
+    </div>
+
+    <div class="role-card">
+        <i class="fa-solid fa-server"></i>
+        <h3>Backend Developer</h3>
+    </div>
+
+    <div class="role-card">
+        <i class="fa-brands fa-node-js"></i>
+        <h3>MERN Stack Developer</h3>
+    </div>
+
+    <div class="role-card">
+        <i class="fa-solid fa-user-shield"></i>
+        <h3>Cybersecurity Analyst</h3>
+    </div>
+
+    <div class="role-card">
+        <i class="fa-solid fa-sitemap"></i>
+        <h3>System Analyst</h3>
+    </div>
+
+    <div class="role-card">
+        <i class="fa-solid fa-bug"></i>
+        <h3>Software Tester</h3>
+    </div>
+
+    <div class="role-card">
+        <i class="fa-solid fa-laptop-code"></i>
+        <h3>Junior Java Full Stack Developer</h3>
+    </div>
+
+    </div>
+
+</section>
+
+<!-- ================= CTA SECTION ================= -->
+
+<section class="cta-section">
+
+    <div class="cta-box">
+
+        <h2>
+            Ready To Discover Your Skill Gaps?
+        </h2>
+
+        <p>
+            Start your journey towards career success
+            with AI-powered skill analysis and roadmap generation.
+        </p>
+
+        <a th:href="@{/signup}"
+           class="cta-btn">
+
+            Start Free Analysis
+
+            <i class="fa-solid fa-arrow-right"></i>
+
+        </a>
+
+    </div>
+
+</section>
+
+<!-- ================= ABOUT ================= -->
+
+<section id="about" class="about-section">
+
+    <div class="section-title">
+
+        <span>ABOUT SKILLGAP</span>
+
+        <h2>
+            Helping Students Build Future Careers
+        </h2>
+
+    </div>
+
+    <div class="about-content">
+
+        <div class="about-left">
+
+            <h3>
+                Why SkillGap Analysis?
+            </h3>
+
+            <p>
+                Many students and professionals are unsure
+                whether their skills match industry requirements.
+            </p>
+
+            <p>
+                SkillGap Analysis bridges this gap by comparing
+                your skills, resume and target role requirements.
+            </p>
+
+            <p>
+                The platform generates personalized reports,
+                readiness scores and career roadmaps.
+            </p>
+
+        </div>
+
+        <div class="about-right">
+
+            <div class="about-card">
+
+                <h3>Career Focused</h3>
+
+                <p>
+                    Target role based skill assessment.
+                </p>
+
+            </div>
+
+            <div class="about-card">
+
+                <h3>Growth Oriented</h3>
+
+                <p>
+                    Personalized learning roadmap.
+                </p>
+
+            </div>
+
+            <div class="about-card">
+
+                <h3>AI Powered</h3>
+
+                <p>
+                    Smart skill gap detection.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ================= CONTACT ================= -->
+
+<section id="contact" class="contact-section">
+
+    <div class="section-title">
+
+        <span>CONTACT</span>
+
+        <h2>
+            Get In Touch
+        </h2>
+
+        <p>
+            Have questions or suggestions?
+            We'd love to hear from you.
+        </p>
+
+    </div>
+
+    <div class="contact-container">
+
+        <div class="contact-card">
+
+            <i class="fa-solid fa-envelope"></i>
+
+            <h3>Email</h3>
+
+            <p>
+                support@skillgapanalysis.com
+            </p>
+
+        </div>
+
+        <div class="contact-card">
+
+            <i class="fa-solid fa-phone"></i>
+
+            <h3>Phone</h3>
+
+            <p>
+                +91 XXXXX XXXXX
+            </p>
+
+        </div>
+
+        <div class="contact-card">
+
+            <i class="fa-solid fa-location-dot"></i>
+
+            <h3>Location</h3>
+
+            <p>
+                India
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ================= FOOTER ================= -->
+
+<!-- <footer>
+
+    <div class="footer-top">
+
+        <div class="footer-brand">
+
+            <h2>SkillGap Analysis</h2>
+
+            <p>
+                AI-Powered Career Readiness Platform
+            </p>
+
+        </div>
+
+        <div class="footer-links">
+
+            <a href="#">Home</a>
+            <a href="#features">Features</a>
+            <a href="#roles">Roles</a>
+            <a href="#contact">Contact</a>
+
+        </div>
+
+        <!-- Add Social Links in Footer -->
+    <!-- <div class="social-links">
+
+    <a href="#"><i class="fa-brands fa-linkedin"></i></a>
+    <a href="#"><i class="fa-brands fa-github"></i></a>
+    <a href="#"><i class="fa-brands fa-youtube"></i></a>
+
+    </div>
+
+    </div>
+
+    <hr>
+
+    <div class="footer-bottom">
+
+        <p>
+            &copy; 2026 SkillGap Analysis.
+            All Rights Reserved.
+        </p>
+
+    </div>
+
+</footer> -->
+
+<footer class="footer">
+
+    <div class="footer-container">
+
+        <!-- Brand -->
+
+        <div class="footer-col">
+
+            <h2 class="footer-logo">
+                SkillGap Analysis
+            </h2>
+
+            <p>
+                AI-powered platform that helps students
+                and professionals identify skill gaps,
+                measure readiness, and build a career roadmap.
+            </p>
+
+        </div>
+
+        <!-- Quick Links -->
+
+        <div class="footer-col">
+
+            <h3>Quick Links</h3>
+
+            <a href="#">Home</a>
+            <a href="#features">Features</a>
+            <a href="#roles">Roles</a>
+            <a href="#about">About</a>
+
+        </div>
+
+        <!-- Features -->
+
+        <div class="footer-col">
+
+            <h3>Features</h3>
+
+            <a href="#">Skill Gap Analysis</a>
+            <a href="#">Resume Matching</a>
+            <a href="#">Career Roadmap</a>
+            <a href="#">Readiness Score</a>
+
+        </div>
+
+        <!-- Contact -->
+
+        <div class="footer-col">
+
+            <h3>Contact</h3>
+
+            <p>support@skillgap.com</p>
+
+            <p>India</p>
+
+            <div class="social-icons">
+
+                <a href="#">
+                    <i class="fab fa-linkedin"></i>
+                </a>
+
+                <a href="#">
+                    <i class="fab fa-github"></i>
+                </a>
+
+                <a href="#">
+                    <i class="fab fa-youtube"></i>
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+
+        <p>
+            &copy; 2026 SkillGap Analysis Platform |
+            Final Year Major Project
+        </p>
+
+    </div>
+
+</footer>
+
+
+</body>
+</html>

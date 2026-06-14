@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Analytics | Admin | SkillGap Fusion</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="stylesheet" th:href="@{/css/admin.css}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+<main class="app">
+    <aside th:replace="~{admin/fragments :: adminsidebar('analytics')}"></aside>
+    <section class="content">
+        <header class="topbar">
+            <div>
+                <p class="eyebrow">Admin Panel</p>
+                <h1>Analytics Overview</h1>
+            </div>
+            <div class="top-actions">
+                <span class="admin-badge">ADMIN</span>
+                <form th:action="@{/logout}" method="post">
+                    <button class="btn danger" type="submit">Logout</button>
+                </form>
+            </div>
+        </header>
+
+        <section class="metrics">
+            <article class="metric admin-metric">
+                <span class="muted">Total Users</span>
+                <strong th:text="${totalUsers}">0</strong>
+            </article>
+            <article class="metric admin-metric">
+                <span class="muted">Total Candidates</span>
+                <strong th:text="${totalCandidates}">0</strong>
+            </article>
+            <article class="metric admin-metric">
+                <span class="muted">Excellent (≥80%)</span>
+                <strong style="color:var(--ok)" th:text="${excellentCount}">0</strong>
+            </article>
+            <article class="metric admin-metric">
+                <span class="muted">Good (60–79%)</span>
+                <strong style="color:var(--warn)" th:text="${goodCount}">0</strong>
+            </article>
+            <article class="metric admin-metric">
+                <span class="muted">Needs Work (&lt;60%)</span>
+                <strong style="color:var(--danger)" th:text="${needsWorkCount}">0</strong>
+            </article>
+        </section>
+
+        <section class="grid-2" style="margin-top:18px">
+            <!-- Performance Distribution doughnut -->
+            <article class="panel chart-panel">
+                <h2>📊 Performance Distribution</h2>
+                <div class="chart-center-wrap">
+                    <canvas id="perfChart" width="240" height="240"></canvas>
+                    <div class="chart-center-label">
+                        <strong th:text="${totalCandidates}">0</strong>
+                        <span>total</span>
+                    </div>
+                </div>
+            </article>
+            <!-- Score Histogram -->
+            <article class="panel">
+                <h2>📈 Score Distribution</h2>
+                <div style="position:relative;height:220px">
+                    <canvas id="scoreChart"></canvas>
+                </div>
+            </article>
+        </section>
+
+        <!-- Skill Match % per candidate -->
+        <article class="panel" style="margin-top:18px" th:if="${!#lists.isEmpty(candidates)}">
+            <h2>🎯 Skill Match % per Candidate</h2>
+            <div style="position:relative;height:260px">
+                <canvas id="skillMatchAllChart"></canvas>
+            </div>
+        </article>
+
+        <!-- Score by Role -->
+        <article class="panel" style="margin-top:18px">
+            <h2>🏷️ Average Score by Role</h2>
+            <div style="position:relative;height:200px">
+                <canvas id="roleChart"></canvas>
+            </div>
+        </article>
+    </section>
+</main>
+<script th:src="@{/js/app.js}"></script>
+<script th:inline="javascript">
+    const candidates = /*[[${candidates}]]*/ [];
+    const excellent  = /*[[${excellentCount}]]*/ 0;
+    const good       = /*[[${goodCount}]]*/ 0;
+    const needsWork  = /*[[${needsWorkCount}]]*/ 0;
+
+    const isDark    = document.documentElement.getAttribute('data-theme') !== 'light';
+    const gridColor = isDark ? 'rgba(255,255,255,0.07)' : 'rgba(0,0,0,0.07)';
+    const emptyBg   = isDark ? '#1a2e3e' : '#e8eef4';
+    Chart.defaults.color = isDark ? '#8e9bb0' : '#5f6b7c';
+
+    // Performance doughnut
+    new Chart(document.getElementById('perfChart'), {
+        type: 'doughnut',
+        data: {
+            labels: ['Excellent (≥80%)', 'Good (60-79%)', 'Needs Work (<60%)'],
+            datasets: [{
+                data: [excellent, good, needsWork],
+                backgroundColor: ['#70e39f', '#ffcc66', '#ff7385'],
+                borderWidth: 2,
+                borderColor: isDark ? '#0d1f2d' : '#f5f8fa'
+            }]
+        },
+        options: {
+            cutout: '65%',
+            plugins: { legend: { position: 'bottom', labels: { padding: 16 } } }
+        }
+    });
+
+    // Score histogram
+    const buckets = [0, 0, 0, 0, 0];
+    candidates.forEach(c => { buckets[Math.min(Math.floor(c.score / 20), 4)]++; });
+    new Chart(document.getElementById('scoreChart'), {
+        type: 'bar',
+        data: {
+            labels: ['0–19%', '20–39%', '40–59%', '60–79%', '80–100%'],
+            datasets: [{
+                label: 'Candidates',
+                data: buckets,
+                backgroundColor: ['#ff7385','#ffaa66','#ffcc66','#7aa7ff','#70e39f'],
+                borderRadius: 8, borderSkipped: false
+            }]
+        },
+        options: {
+            plugins: { legend: { display: false } },
+            scales: {
+                x: { grid: { color: gridColor } },
+                y: { grid: { color: gridColor }, beginAtZero: true, ticks: { stepSize: 1 } }
+            }
+        }
+    });
+
+    // Skill match % per candidate
+    if (candidates.length) {
+        new Chart(document.getElementById('skillMatchAllChart'), {
+            type: 'bar',
+            data: {
+                labels: candidates.map(c => c.name),
+                datasets: [{
+                    label: 'Skill Match %',
+                    data: candidates.map(c => c.score),
+                    backgroundColor: candidates.map(c =>
+                        c.score >= 80 ? 'rgba(112,227,159,0.85)' :
+                        c.score >= 60 ? 'rgba(255,204,102,0.85)' :
+                                        'rgba(255,115,133,0.85)'),
+                    borderRadius: 6, borderSkipped: false
+                }]
+            },
+            options: {
+                indexAxis: 'y',
+                plugins: { legend: { display: false },
+                    tooltip: { callbacks: { label: ctx => ` ${ctx.raw}% skill match` } } },
+                scales: {
+                    x: { grid: { color: gridColor }, max: 100, ticks: { callback: v => v + '%' } },
+                    y: { grid: { color: gridColor } }
+                }
+            }
+        });
+    }
+
+    // Avg score by role
+    const roleMap = {};
+    candidates.forEach(c => {
+        if (!roleMap[c.targetRole]) roleMap[c.targetRole] = [];
+        roleMap[c.targetRole].push(c.score);
+    });
+    const roleLabels = Object.keys(roleMap);
+    const roleAvg    = roleLabels.map(r => {
+        const arr = roleMap[r];
+        return Math.round(arr.reduce((a, b) => a + b, 0) / arr.length);
+    });
+    new Chart(document.getElementById('roleChart'), {
+        type: 'bar',
+        data: {
+            labels: roleLabels.length ? roleLabels : ['No data'],
+            datasets: [{
+                label: 'Avg Score %',
+                data: roleAvg.length ? roleAvg : [0],
+                backgroundColor: '#7aa7ff',
+                borderRadius: 6, borderSkipped: false
+            }]
+        },
+        options: {
+            indexAxis: 'y',
+            plugins: { legend: { display: false },
+                tooltip: { callbacks: { label: ctx => ` ${ctx.raw}% avg score` } } },
+            scales: {
+                x: { grid: { color: gridColor }, max: 100, ticks: { callback: v => v + '%' } },
+                y: { grid: { color: gridColor } }
+            }
+        }
+    });
+</script>
+</body>
+</html>

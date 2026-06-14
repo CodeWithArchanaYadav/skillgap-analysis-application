@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Resume Analysis | SkillGap Fusion</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+<main class="app">
+    <aside th:replace="~{fragments :: sidebar('resume')}"></aside>
+    <section class="content">
+        <header th:replace="~{fragments :: topbar('Resume Analysis')}"></header>
+
+        <section class="grid-2">
+            <!-- Upload / Paste Resume -->
+            <article class="panel">
+                <h2>📄 Upload Resume</h2>
+                <p class="muted" style="margin-bottom:12px">Accepted: <strong>PDF, DOC, DOCX</strong> · Max 8 MB</p>
+                <form th:action="@{/resume/upload}" method="post" enctype="multipart/form-data" class="stack">
+                    <label>Choose resume file
+                        <input name="resumeFile" type="file" accept=".pdf,.doc,.docx,.txt,.md" required>
+                    </label>
+                    <div th:if="${uploadMessage}" class="resume-upload-status good">
+                        <strong>✅ Upload Successful</strong>
+                        <p th:text="${uploadMessage}">Uploaded</p>
+                    </div>
+                    <div th:if="${uploadError}" class="resume-upload-status bad">
+                        <strong>❌ Upload Failed</strong>
+                        <p th:text="${uploadError}">Error</p>
+                    </div>
+                    <button class="btn primary" type="submit">Analyze Resume</button>
+                </form>
+                <hr style="margin:18px 0;border-color:var(--line)">
+                <h3 style="margin-bottom:10px">Or Paste Resume Text</h3>
+                <form th:action="@{/resume/scan}" method="post">
+                    <label>Resume text
+                        <textarea name="resumeText" data-counter="#resumeCount"
+                                  placeholder="Paste your resume text here"></textarea>
+                    </label>
+                    <p id="resumeCount" class="muted"></p>
+                    <button class="btn primary" type="submit">Scan Resume</button>
+                </form>
+                <details th:if="${extractedText}" style="margin-top:12px">
+                    <summary class="muted">Preview extracted text</summary>
+                    <pre th:text="${extractedText}" style="font-size:.8rem;overflow-x:auto"></pre>
+                </details>
+            </article>
+
+            <!-- Resume Scan Results -->
+            <article class="panel">
+                <h2>📊 Resume Scan Results</h2>
+                <div th:if="${!#lists.isEmpty(resumeScan.found) || !#lists.isEmpty(resumeScan.missing)}">
+                    <div class="metrics compact-metrics" style="margin-bottom:14px">
+                        <article class="metric">
+                            <span class="muted">Match</span>
+                            <strong th:text="${resumeScan.matchPercent + '%'}" style="color:var(--brand)">0%</strong>
+                        </article>
+                        <article class="metric">
+                            <span class="muted">Found</span>
+                            <strong th:text="${#lists.size(resumeScan.found)}" style="color:var(--ok)">0</strong>
+                        </article>
+                        <article class="metric">
+                            <span class="muted">Missing</span>
+                            <strong th:text="${#lists.size(resumeScan.missing)}" style="color:var(--danger)">0</strong>
+                        </article>
+                    </div>
+                    <!-- Mini chart -->
+                    <div style="position:relative;height:140px;margin-bottom:14px">
+                        <canvas id="miniMatchChart"></canvas>
+                    </div>
+                    <p class="muted" style="margin-bottom:6px">Found Skills</p>
+                    <div class="chips">
+                        <span class="chip good" th:each="s : ${resumeScan.found}" th:text="${s}">Skill</span>
+                    </div>
+                    <p class="muted" style="margin:10px 0 6px">Missing Skills</p>
+                    <div class="chips">
+                        <span class="chip bad" th:each="s : ${resumeScan.missing}" th:text="${s}">Skill</span>
+                    </div>
+                    <a class="btn primary" th:href="@{/dashboard}" style="display:inline-block;margin-top:14px">View Full Dashboard →</a>
+                </div>
+                <p class="empty-state" th:if="${#lists.isEmpty(resumeScan.found) && #lists.isEmpty(resumeScan.missing)}">
+                    Upload or paste your resume to see your skill match analysis.
+                </p>
+            </article>
+        </section>
+
+        <!-- ── Resume vs Job Description Matcher ── -->
+        <article class="panel" style="margin-top:18px">
+            <h2>🔍 Resume vs Job Description Matching</h2>
+            <p class="muted" style="margin-bottom:14px">Paste your resume text and a job description to get a keyword-level match analysis.</p>
+            <form th:action="@{/resume/match}" method="post">
+                <div class="grid-2" style="gap:14px">
+                    <div>
+                        <label>Your Resume Text
+                            <textarea name="resumeText" rows="7" placeholder="Paste your resume text here" required
+                                      id="matchResumeText" oninput="document.getElementById('matchResumeCount').textContent = this.value.length + ' characters'"></textarea>
+                        </label>
+                        <p id="matchResumeCount" class="muted" style="margin-top:4px">0 characters</p>
+                    </div>
+                    <div>
+                        <label>Job Description Text
+                            <textarea name="jobDescText" rows="7" placeholder="Paste the job description here" required
+                                      id="matchJobText" oninput="document.getElementById('matchJobCount').textContent = this.value.length + ' characters'"></textarea>
+                        </label>
+                        <p id="matchJobCount" class="muted" style="margin-top:4px">0 characters</p>
+                    </div>
+                </div>
+                <label style="margin-top:10px;display:block;max-width:360px">Job Title (optional)
+                    <input name="jobTitle" placeholder="e.g. Java Full Stack Developer">
+                </label>
+                <button class="btn primary" type="submit" style="margin-top:12px">🔍 Match Resume to Job</button>
+            </form>
+
+            <!-- Match Result -->
+            <div th:if="${matchResult}" style="margin-top:18px" class="match-result-box">
+                <div class="metrics compact-metrics" style="margin-bottom:14px">
+                    <article class="metric">
+                        <span class="muted">Match %</span>
+                        <strong th:text="${matchResult.matchPercent + '%'}"
+                                th:style="${matchResult.matchPercent >= 70} ? 'color:var(--ok)' : (${matchResult.matchPercent >= 50} ? 'color:var(--warn)' : 'color:var(--danger)')">0%</strong>
+                    </article>
+                    <article class="metric">
+                        <span class="muted">Keywords Matched</span>
+                        <strong th:text="${#lists.size(matchResult.matchedSkills)}" style="color:var(--ok)">0</strong>
+                    </article>
+                    <article class="metric">
+                        <span class="muted">Keywords Missing</span>
+                        <strong th:text="${#lists.size(matchResult.missingSkills)}" style="color:var(--danger)">0</strong>
+                    </article>
+                </div>
+                <!-- Match chart -->
+                <div style="position:relative;height:160px;margin-bottom:14px">
+                    <canvas id="jdMatchChart"></canvas>
+                </div>
+                <p class="muted" style="margin-bottom:6px">✅ Keywords Found in Resume</p>
+                <div class="chips">
+                    <span class="chip good" th:each="s : ${matchResult.matchedSkills}" th:text="${s}">kw</span>
+                    <span class="muted" th:if="${#lists.isEmpty(matchResult.matchedSkills)}">None matched</span>
+                </div>
+                <p class="muted" style="margin:10px 0 6px">❌ Keywords Missing from Resume</p>
+                <div class="chips">
+                    <span class="chip bad" th:each="s : ${matchResult.missingSkills}" th:text="${s}">kw</span>
+                    <span class="muted" th:if="${#lists.isEmpty(matchResult.missingSkills)}">Great — no missing keywords!</span>
+                </div>
+            </div>
+        </article>
+
+        <section class="grid-2" style="margin-top:18px">
+            <!-- Analysis History -->
+            <article class="panel">
+                <h2>📋 Analysis History</h2>
+                <p class="empty-state" th:if="${#lists.isEmpty(history)}">No saved scans yet.</p>
+                <div class="stack" th:if="${!#lists.isEmpty(history)}">
+                    <div class="item" th:each="record : ${history}">
+                        <strong th:text="${record.analysisType + ' | ' + record.matchPercent + '%'}">Resume | 0%</strong>
+                        <p class="muted" th:text="${record.targetRole + ' | ' + record.createdAt}">Role</p>
+                        <div class="chips">
+                            <span class="chip good" th:text="'Found ' + ${#lists.size(record.foundSkills)}">Found</span>
+                            <span class="chip bad"  th:text="'Missing ' + ${#lists.size(record.missingSkills)}">Missing</span>
+                        </div>
+                    </div>
+                </div>
+            </article>
+        </section>
+    </section>
+</main>
+<script th:src="@{/js/app.js}"></script>
+<script th:inline="javascript">
+    const isDark    = document.documentElement.getAttribute('data-theme') !== 'light';
+    const gridColor = isDark ? 'rgba(255,255,255,0.07)' : 'rgba(0,0,0,0.07)';
+    const emptyBg   = isDark ? '#1a2e3e' : '#e8eef4';
+    Chart.defaults.color = isDark ? '#8e9bb0' : '#5f6b7c';
+
+    // Mini match doughnut for resume scan
+    const miniEl = document.getElementById('miniMatchChart');
+    if (miniEl) {
+        const pct = /*[[${resumeScan.matchPercent}]]*/ 0;
+        new Chart(miniEl, {
+            type: 'doughnut',
+            data: { labels:['Match','Gap'],
+                datasets:[{data:[pct,100-pct],backgroundColor:['#54d6b4',emptyBg],borderWidth:0}]},
+            options:{ cutout:'68%',
+                plugins:{ legend:{display:false},
+                    tooltip:{callbacks:{label:ctx=>` ${ctx.raw}%`}} }}
+        });
+    }
+
+    // JD match doughnut
+    const jdEl = document.getElementById('jdMatchChart');
+    if (jdEl) {
+        const jdPct = /*[[${matchResult != null ? matchResult.matchPercent : 0}]]*/ 0;
+        const fg = jdPct >= 70 ? '#70e39f' : jdPct >= 50 ? '#ffcc66' : '#ff7385';
+        new Chart(jdEl, {
+            type: 'doughnut',
+            data: { labels:['Matched','Gap'],
+                datasets:[{data:[jdPct,100-jdPct],backgroundColor:[fg,emptyBg],borderWidth:0}]},
+            options:{ cutout:'68%',
+                plugins:{ legend:{display:false},
+                    tooltip:{callbacks:{label:ctx=>` ${ctx.raw}%`}} }}
+        });
+    }
+</script>
+</body>
+</html>

@@ -1,0 +1,119 @@
+.panel,
+.metric,
+.auth-form {
+    padding: 18px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: color-mix(in srgb, var(--panel) 92%, transparent);
+}
+
+.panel h2,
+.panel h3 {
+    margin: 0 0 14px;
+}
+
+.item,
+.skill-row,
+.candidate-row,
+.job-card {
+    padding: 13px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: color-mix(in srgb, var(--panel) 88%, var(--bg));
+}
+
+.item strong,
+.job-card strong {
+    display: block;
+    margin-bottom: 6px;
+}
+
+.chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.chip {
+    padding: 5px 9px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    color: var(--muted);
+    font-size: .78rem;
+}
+
+.chip.good {
+    color: var(--ok);
+    border-color: color-mix(in srgb, var(--ok) 45%, var(--line));
+}
+
+.chip.bad {
+    color: var(--danger);
+    border-color: color-mix(in srgb, var(--danger) 45%, var(--line));
+}
+
+.user-pill {
+    max-width: 260px;
+    padding: 8px 10px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    color: var(--muted);
+    font-size: .82rem;
+    overflow-wrap: anywhere;
+    background: color-mix(in srgb, var(--panel) 88%, var(--bg));
+}
+
+.empty-state {
+    margin: 10px 0;
+    padding: 14px;
+    border: 1px dashed var(--line);
+    border-radius: var(--radius);
+    color: var(--muted);
+    background: color-mix(in srgb, var(--panel) 72%, var(--bg));
+}
+
+.bar {
+    display: grid;
+    gap: 6px;
+    margin-bottom: 12px;
+}
+
+.bar span {
+    display: flex;
+    justify-content: space-between;
+    color: var(--muted);
+}
+
+.bar i {
+    display: block;
+    height: 10px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--brand), var(--blue));
+}
+
+pre {
+    max-height: 380px;
+    overflow: auto;
+    padding: 12px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: color-mix(in srgb, var(--bg) 82%, var(--panel));
+    color: var(--muted);
+    white-space: pre-wrap;
+}
+
+hr {
+    width: 100%;
+    margin: 16px 0;
+    border: 0;
+    border-top: 1px solid var(--line);
+}
+
+details {
+    margin: 12px 0;
+}
+
+summary {
+    margin-bottom: 8px;
+    cursor: pointer;
+}

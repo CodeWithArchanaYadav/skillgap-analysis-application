@@ -1,0 +1,34 @@
+@media (max-width: 980px) {
+    .auth-card,
+    .app,
+    .metrics,
+    .grid-2,
+    .job-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .sidebar {
+        position: static;
+        height: auto;
+    }
+
+    .nav {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .topbar,
+    .top-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .skill-row,
+    .form-line,
+    .candidate-row {
+        grid-template-columns: 1fr;
+    }
+
+    .hide-mobile {
+        display: none;
+    }
+}

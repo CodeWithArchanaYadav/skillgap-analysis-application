@@ -1,0 +1,26 @@
+# Maven
+target/
+
+# Java
+*.class
+
+# Logs
+*.log
+
+# VS Code
+.vscode/
+
+# IntelliJ IDEA
+.idea/
+*.iml
+
+# OS Files
+.DS_Store
+Thumbs.db
+
+# Local configuration
+application-local.properties
+
+# H2 Database Files
+*.mv.db
+*.trace.db

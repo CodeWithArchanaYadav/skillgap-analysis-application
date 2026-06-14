@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Analytics | SkillGap Java</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<main class="app">
+    <aside th:replace="~{fragments :: sidebar('analytics')}"></aside>
+    <section class="content">
+        <header th:replace="~{fragments :: topbar('Analytics and Reports')}"></header>
+        <section class="grid-2">
+            <article class="panel">
+                <h2>Category Readiness</h2>
+                <div class="bar" th:each="entry : ${categoryReadiness}">
+                    <span><b th:text="${entry.key}">Category</b><em th:text="${entry.value + '%'}">0%</em></span>
+                    <i th:style="'width:' + ${entry.value} + '%'"></i>
+                </div>
+            </article>
+            <article class="panel">
+                <h2>Report Preview</h2>
+                <pre th:text="${report}">Report</pre>
+                <div class="top-actions">
+                    <a class="btn primary" th:href="@{/export/report}">Download Report</a>
+                    <a class="btn" th:href="@{/export/skills}">Download CSV</a>
+                </div>
+            </article>
+        </section>
+        <section class="panel" style="margin-top:14px">
+            <h2>My Saved Scans</h2>
+            <p class="empty-state" th:if="${#lists.isEmpty(history)}">No saved scans yet. Upload a resume or scan a job description to store records in MySQL.</p>
+            <div class="stack" th:if="${!#lists.isEmpty(history)}">
+                <div class="item" th:each="record : ${history}">
+                    <strong th:text="${record.analysisType + ' | ' + record.matchPercent + '% match'}">Scan</strong>
+                    <p class="muted" th:text="${record.targetRole + ' | ' + record.createdAt}">Role</p>
+                </div>
+            </div>
+        </section>
+    </section>
+</main>
+<script th:src="@{/js/app.js}"></script>
+</body>
+</html>

@@ -1,0 +1,73 @@
+label {
+    display: grid;
+    gap: 7px;
+    color: var(--muted);
+    font-size: .92rem;
+}
+
+input,
+textarea,
+select {
+    width: 100%;
+    padding: 11px 12px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    outline: none;
+    background: color-mix(in srgb, var(--bg) 82%, var(--panel));
+    color: var(--text);
+    transition: border-color .18s ease, box-shadow .18s ease, background .18s ease;
+}
+
+textarea {
+    min-height: 220px;
+    resize: vertical;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+    border-color: var(--brand);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand) 18%, transparent);
+}
+
+.form-line {
+    display: grid;
+    grid-template-columns: 1fr 1fr auto;
+    gap: 10px;
+    align-items: end;
+    margin-bottom: 14px;
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 13px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: color-mix(in srgb, var(--bg) 80%, var(--panel));
+    color: var(--text);
+    transition: transform .16s ease, border-color .16s ease, background .16s ease;
+}
+
+.btn:hover {
+    transform: translateY(-1px);
+    border-color: color-mix(in srgb, var(--brand) 55%, var(--line));
+}
+
+.btn.primary {
+    border: 0;
+    background: linear-gradient(135deg, var(--brand), var(--blue));
+    color: #061018;
+    font-weight: 800;
+}
+
+.btn.danger {
+    border-color: color-mix(in srgb, var(--danger) 42%, var(--line));
+    color: var(--danger);
+}
+
+.message {
+    color: var(--warn);
+}

@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Manage Users | Admin | SkillGap Fusion</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="stylesheet" th:href="@{/css/admin.css}">
+</head>
+<body>
+<main class="app">
+    <aside th:replace="~{admin/fragments :: adminsidebar('users')}"></aside>
+    <section class="content">
+        <header class="topbar">
+            <div>
+                <p class="eyebrow">Admin Panel</p>
+                <h1>Manage Users</h1>
+            </div>
+            <div class="top-actions">
+                <span class="admin-badge">ADMIN</span>
+                <form th:action="@{/logout}" method="post">
+                    <button class="btn danger" type="submit">Logout</button>
+                </form>
+            </div>
+        </header>
+
+        <!-- Flash messages -->
+        <div class="alert-success" th:if="${success}" th:text="${success}"></div>
+        <div class="alert-error"   th:if="${error}"   th:text="${error}"></div>
+
+        <!-- Add User Form -->
+        <article class="panel" style="margin-bottom:18px">
+            <h2>➕ Add New User</h2>
+            <form th:action="@{/admin/users/add}" method="post" class="admin-add-form" id="addUserForm">
+                <div class="form-grid">
+                    <label>Full Name
+                        <input name="name" placeholder="Enter full name" required>
+                    </label>
+                    <label>Email Address
+                        <input name="email" type="email" placeholder="Enter email address" required>
+                    </label>
+                    <label>Password
+                        <input name="password" type="text" placeholder="Enter password" required>
+                    </label>
+                    <label>Role
+                        <select name="role" id="roleSelect" onchange="updateRequiredSkills(this.value)">
+                            <option value="">-- Select a role --</option>
+                            <option value="USER">USER</option>
+                            <option value="ADMIN">ADMIN</option>
+                        </select>
+                    </label>
+                </div>
+                <div id="requiredSkillsBox" style="display:none;margin-top:12px">
+                    <p class="muted" style="font-size:.85rem;margin-bottom:6px">Required skills for selected role:</p>
+                    <div class="chips" id="requiredSkillsChips"></div>
+                </div>
+                <button class="btn primary" type="submit" style="margin-top:14px">Add User</button>
+            </form>
+        </article>
+
+        <!-- Users Table -->
+        <article class="panel">
+            <h2>All Registered Users <span class="chip" th:text="${#lists.size(users)} + ' total'">0 total</span></h2>
+            <p class="empty-state" th:if="${#lists.isEmpty(users)}">No users registered yet.</p>
+            <div class="admin-table-wrap" th:if="${!#lists.isEmpty(users)}">
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Password</th>
+                            <th>Role</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="u, stat : ${users}">
+                            <td><code th:text="${stat.index + 1}">1</code></td>
+                            <td><strong th:text="${u.name}">Name</strong></td>
+                            <td th:text="${u.email}">Email</td>
+                            <td><code th:text="${u.passwordHash}">••••</code></td>
+                            <td><span class="chip" th:text="${u.role ?: 'USER'}">USER</span></td>
+                            <td>
+                                <form th:action="@{/admin/users/delete}" method="post"
+                                      onsubmit="return confirm('Delete this user and all their data?')">
+                                    <input type="hidden" name="email" th:value="${u.email}">
+                                    <button class="btn danger" type="submit">Delete</button>
+                                </form>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </article>
+    </section>
+</main>
+<script th:src="@{/js/app.js}"></script>
+<script th:inline="javascript">
+    // Role → required skills mapping (mirrors SkillService roleTemplates)
+    const roleSkillsMap = {
+        "Java Full Stack Developer": ["HTML","CSS","JavaScript","MySQL","Databases","Operating Systems","Software Modelling","Cyber Security","MongoDB","Spring","React","Excel"],
+        "Frontend Developer": ["HTML","CSS","JavaScript","React","UI/UX Design","Responsive Design"],
+        "Backend Developer": ["Java","Spring Boot","MySQL","REST APIs","Authentication","Database Design"],
+        "Database Developer": ["MySQL","SQL","Database Design","Excel","Data Cleaning"],
+        "Cybersecurity Analyst": ["Cyber Security","Operating Systems","Networking Basics","Secure Coding"],
+        "Data Analyst": ["Excel","SQL","Python","Data Cleaning","Statistics"],
+        "MERN Stack Developer": ["React","MongoDB","Node.js","REST APIs","Authentication"],
+        "DevOps Engineer": ["Linux Administration","Git/GitHub","CI/CD Pipelines","Docker","Cloud Deployment"],
+        "AI/ML Engineer": ["Python","Machine Learning","Data Preprocessing","Model Evaluation","APIs for ML"],
+        "Cloud Engineer": ["Cloud Fundamentals","Linux Administration","Networking Basics","Docker","Cloud Security"],
+        "Mobile App Developer": ["Flutter","Mobile UI Design","REST API Integration","Local Storage","Authentication"],
+        "Software Tester": ["Manual Testing","SQL","API Testing","Test Documentation"]
+    };
+
+    function updateRequiredSkills(role) {
+        const box    = document.getElementById('requiredSkillsBox');
+        const chips  = document.getElementById('requiredSkillsChips');
+        const skills = roleSkillsMap[role];
+        if (skills && skills.length) {
+            chips.innerHTML = skills.map(s => `<span class="chip">${s}</span>`).join('');
+            box.style.display = 'block';
+        } else {
+            box.style.display = 'none';
+        }
+    }
+</script>
+</body>
+</html>

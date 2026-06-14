@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="https://www.thymeleaf.org/extras/spring-security">
+<body>
+<aside class="sidebar" th:fragment="sidebar(active)">
+    <a class="brand" th:href="@{/dashboard}"><span>SG</span><strong>SkillGap Fusion</strong></a>
+    <nav class="nav">
+        <a th:classappend="${active == 'dashboard'} ? 'active'" th:href="@{/dashboard}">🏠 Dashboard</a>
+        <a th:classappend="${active == 'profile'}   ? 'active'" th:href="@{/profile}">👤 Profile</a>
+        <a th:classappend="${active == 'skills'}    ? 'active'" th:href="@{/skills}">🎯 Skills</a>
+        <a th:classappend="${active == 'roadmap'}   ? 'active'" th:href="@{/roadmap}">🗺️ Roadmap</a>
+        <a th:classappend="${active == 'jobs'}      ? 'active'" th:href="@{/jobs}">💼 Jobs</a>
+        <a th:classappend="${active == 'resume'}    ? 'active'" th:href="@{/resume}">📄 Resume Analysis</a>
+        <a th:classappend="${active == 'analytics'} ? 'active'" th:href="@{/analytics}">📊 Reports</a>
+    </nav>
+    <form sec:authorize="isAuthenticated()" th:action="@{/logout}" method="post" style="margin-top:auto">
+        <button class="btn danger" type="submit" style="width:100%">🚪 Logout</button>
+    </form>
+</aside>
+
+<header class="topbar" th:fragment="topbar(title)">
+    <div>
+        <p class="eyebrow" th:text="${role != null and !#strings.isEmpty(role)} ? ${role} : 'No role selected'">Select a role</p>
+        <h1 th:text="${title}">Dashboard</h1>
+    </div>
+    <div class="top-actions">
+        <span class="user-pill" sec:authorize="isAuthenticated()" th:if="${currentUser != null}"
+              th:text="${currentUser.name + ' | ' + currentUser.email}">Logged in user</span>
+        <button class="btn" id="themeToggle" type="button">Dark Mode</button>
+        <a class="btn primary" sec:authorize="isAnonymous()" th:href="@{/login}">Login</a>
+        <form sec:authorize="isAuthenticated()" th:action="@{/logout}" method="post">
+            <button class="btn" type="submit">Logout</button>
+        </form>
+        <a class="btn" th:href="@{/export/skills}">CSV</a>
+        <a class="btn" th:href="@{/export/report}">Report</a>
+        <button class="btn hide-mobile" onclick="window.print()" type="button">Print</button>
+    </div>
+</header>
+</body>
+</html>

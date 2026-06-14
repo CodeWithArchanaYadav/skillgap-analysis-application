@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Roadmap | SkillGap Java</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<main class="app">
+    <aside th:replace="~{fragments :: sidebar('roadmap')}"></aside>
+    <section class="content">
+        <header th:replace="~{fragments :: topbar('Roadmap and Interview Prep')}"></header>
+        <section class="grid-2">
+            <article class="panel">
+                <h2>Learning Plan</h2>
+                <div class="stack"><div class="item" th:each="item : ${plan}" th:text="${item}"></div></div>
+            </article>
+            <article class="panel">
+                <h2>Career Coach</h2>
+                <form th:action="@{/coach}" method="post" class="stack">
+                    <label>Ask a question<input name="question" placeholder="How should I prepare for Spring Security?"></label>
+                    <button class="btn primary" type="submit">Ask Coach</button>
+                </form>
+                <p class="message" th:if="${answer}" th:text="${answer}"></p>
+            </article>
+        </section>
+        <section class="grid-2" style="margin-top:14px">
+            <article class="panel">
+                <h2>Project Ideas</h2>
+                <div class="stack"><div class="item" th:each="item : ${projects}" th:text="${item}"></div></div>
+            </article>
+            <article class="panel">
+                <h2>Interview Questions</h2>
+                <div class="stack"><div class="item" th:each="item : ${questions}" th:text="${item}"></div></div>
+            </article>
+        </section>
+    </section>
+</main>
+<script th:src="@{/js/app.js}"></script>
+</body>
+</html>

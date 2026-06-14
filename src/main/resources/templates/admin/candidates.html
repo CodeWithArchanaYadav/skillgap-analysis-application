@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Top Candidates | Admin | SkillGap Fusion</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="stylesheet" th:href="@{/css/admin.css}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+<main class="app">
+    <aside th:replace="~{admin/fragments :: adminsidebar('candidates')}"></aside>
+    <section class="content">
+        <header class="topbar">
+            <div>
+                <p class="eyebrow">Admin Panel</p>
+                <h1>Top Candidates</h1>
+            </div>
+            <div class="top-actions">
+                <span class="admin-badge">ADMIN</span>
+                <form th:action="@{/logout}" method="post">
+                    <button class="btn danger" type="submit">Logout</button>
+                </form>
+            </div>
+        </header>
+
+        <!-- Summary metrics -->
+        <section class="metrics" style="margin-bottom:18px">
+            <article class="metric admin-metric">
+                <span class="muted">Total Candidates</span>
+                <strong th:text="${#lists.size(candidates)}">0</strong>
+            </article>
+            <article class="metric admin-metric">
+                <span class="muted">Excellent (≥80%)</span>
+                <strong style="color:var(--ok)"
+                        th:text="${#lists.size(candidates.?[score >= 80])}">0</strong>
+            </article>
+            <article class="metric admin-metric">
+                <span class="muted">Good (60–79%)</span>
+                <strong style="color:var(--warn)"
+                        th:text="${#lists.size(candidates.?[score >= 60 and score < 80])}">0</strong>
+            </article>
+            <article class="metric admin-metric">
+                <span class="muted">Needs Work (&lt;60%)</span>
+                <strong style="color:var(--danger)"
+                        th:text="${#lists.size(candidates.?[score < 60])}">0</strong>
+            </article>
+        </section>
+
+        <!-- Skill Match % Chart -->
+        <article class="panel" style="margin-bottom:18px" th:if="${!#lists.isEmpty(candidates)}">
+            <h2>📊 Skill Match Percentage</h2>
+            <div style="position:relative;height:260px">
+                <canvas id="skillMatchChart"></canvas>
+            </div>
+        </article>
+
+        <!-- Resume Score Chart -->
+        <article class="panel" style="margin-bottom:18px" th:if="${!#lists.isEmpty(candidates)}">
+            <h2>🎯 Resume Score Distribution</h2>
+            <div style="position:relative;height:220px">
+                <canvas id="resumeScoreChart"></canvas>
+            </div>
+        </article>
+
+        <!-- Candidates Table -->
+        <article class="panel">
+            <h2>All Candidates by Score <span class="chip" th:text="${#lists.size(candidates)} + ' total'">0 total</span></h2>
+            <p class="empty-state" th:if="${#lists.isEmpty(candidates)}">No candidates yet.</p>
+            <div class="admin-table-wrap" th:if="${!#lists.isEmpty(candidates)}">
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Name</th>
+                            <th>Target Role</th>
+                            <th>Skills</th>
+                            <th>Score</th>
+                            <th>Performance</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="c, stat : ${candidates}">
+                            <td><span class="rank-badge" th:text="${stat.index + 1}">1</span></td>
+                            <td><strong th:text="${c.name}">Name</strong></td>
+                            <td th:text="${c.targetRole}">Role</td>
+                            <td>
+                                <div class="chips" style="flex-wrap:wrap;max-width:220px">
+                                    <span class="chip" th:each="s : ${c.skills}" th:text="${s}">Skill</span>
+                                </div>
+                            </td>
+                            <td>
+                                <div>
+                                    <strong th:text="${c.score + '%'}"
+                                            th:style="${c.score >= 80} ? 'color:var(--ok)' : (${c.score >= 60} ? 'color:var(--warn)' : 'color:var(--danger)')">0%</strong>
+                                    <div class="score-bar-wrap" style="margin-top:4px;min-width:80px">
+                                        <div class="score-bar-fill"
+                                             th:classappend="${c.score >= 80} ? ' bar-good' : (${c.score >= 60} ? ' bar-warn' : ' bar-bad')"
+                                             th:style="'width:' + ${c.score} + '%'"></div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>
+                                <span class="chip"
+                                      th:classappend="${c.score >= 80} ? ' good' : (${c.score >= 60} ? '' : ' bad')"
+                                      th:text="${c.score >= 80} ? 'Excellent' : (${c.score >= 60} ? 'Good' : 'Needs Work')">Good</span>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </article>
+    </section>
+</main>
+<script th:src="@{/js/app.js}"></script>
+<script th:inline="javascript">
+    const candidates = /*[[${candidates}]]*/ [];
+    if (!candidates.length) { return; }
+    const isDark = document.documentElement.getAttribute('data-theme') !== 'light';
+    const gridColor = isDark ? 'rgba(255,255,255,0.07)' : 'rgba(0,0,0,0.07)';
+    Chart.defaults.color = isDark ? '#8e9bb0' : '#5f6b7c';
+
+    // Skill Match % — horizontal bar chart
+    new Chart(document.getElementById('skillMatchChart'), {
+        type: 'bar',
+        data: {
+            labels: candidates.map(c => c.name),
+            datasets: [{
+                label: 'Skill Match %',
+                data: candidates.map(c => c.score),
+                backgroundColor: candidates.map(c =>
+                    c.score >= 80 ? 'rgba(112,227,159,0.85)' :
+                    c.score >= 60 ? 'rgba(255,204,102,0.85)' :
+                                    'rgba(255,115,133,0.85)'),
+                borderRadius: 6,
+                borderSkipped: false
+            }]
+        },
+        options: {
+            indexAxis: 'y',
+            plugins: { legend: { display: false },
+                tooltip: { callbacks: { label: ctx => ` ${ctx.raw}% skill match` } } },
+            scales: {
+                x: { grid: { color: gridColor }, max: 100, ticks: { callback: v => v + '%' } },
+                y: { grid: { color: gridColor } }
+            }
+        }
+    });
+
+    // Resume Score Distribution — doughnut
+    const buckets = { 'Excellent (80-100%)': 0, 'Good (60-79%)': 0, 'Needs Work (<60%)': 0 };
+    candidates.forEach(c => {
+        if (c.score >= 80) buckets['Excellent (80-100%)']++;
+        else if (c.score >= 60) buckets['Good (60-79%)']++;
+        else buckets['Needs Work (<60%)']++;
+    });
+    new Chart(document.getElementById('resumeScoreChart'), {
+        type: 'doughnut',
+        data: {
+            labels: Object.keys(buckets),
+            datasets: [{
+                data: Object.values(buckets),
+                backgroundColor: ['#70e39f', '#ffcc66', '#ff7385'],
+                borderWidth: 2,
+                borderColor: isDark ? '#0d1f2d' : '#f5f8fa'
+            }]
+        },
+        options: {
+            plugins: {
+                legend: { position: 'bottom', labels: { padding: 20 } },
+                tooltip: { callbacks: { label: ctx => ` ${ctx.label}: ${ctx.raw} candidates` } }
+            },
+            cutout: '65%'
+        }
+    });
+</script>
+</body>
+</html>

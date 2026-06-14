@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Skills | SkillGap Fusion</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<main class="app">
+    <aside th:replace="~{fragments :: sidebar('skills')}"></aside>
+    <section class="content">
+        <header th:replace="~{fragments :: topbar('Skill Matrix')}"></header>
+        <article class="panel">
+            <h2>Choose Role Path</h2>
+            <form class="form-line" th:action="@{/skills/role}" method="post">
+                <label>Role
+                    <select name="role">
+                        <option value="" th:selected="${role == null or role == ''}" disabled>— Select a Role —</option>
+                        <option th:each="item : ${roles}" th:value="${item}" th:text="${item}" th:selected="${item == role}"></option>
+                    </select>
+                </label>
+                <span></span>
+                <button class="btn primary" type="submit">Load Skills</button>
+            </form>
+        </article>
+
+        <article class="panel" style="margin-top:14px">
+            <h2>Required Skills for <span th:text="${role}">Role</span></h2>
+            <p class="muted" style="margin-bottom:14px;font-size:.88rem">
+                These skills are pre-set for your selected role. You can update your <strong>current proficiency level</strong> only.
+                Required levels are fixed and cannot be changed.
+            </p>
+            <div class="stack">
+                <div class="skill-row" th:each="skill, stat : ${skills}">
+                    <div>
+                        <strong th:text="${skill.name}">Skill</strong>
+                        <p class="muted" th:text="${skill.category}">Category</p>
+                    </div>
+                    <form th:action="@{/skills/update}" method="post" style="display:flex;align-items:center;gap:10px">
+                        <input type="hidden" name="index" th:value="${stat.index}">
+                        <label style="font-size:.82rem">
+                            My Level
+                            <input name="currentLevel" type="number" min="0" max="5"
+                                   th:value="${skill.currentLevel}" style="width:60px">
+                        </label>
+                        <label style="font-size:.82rem;color:var(--muted)">
+                            Required
+                            <input name="requiredLevel" type="number" min="1" max="5"
+                                   th:value="${skill.requiredLevel}" style="width:60px" readonly
+                                   title="Required level is fixed for this role">
+                        </label>
+                        <button class="btn" type="submit">Update</button>
+                    </form>
+                    <span class="chip bad" th:if="${skill.gap > 0}" th:text="'Gap ' + ${skill.gap}">Gap</span>
+                    <span class="chip good" th:if="${skill.gap <= 0}">✓ Met</span>
+                </div>
+            </div>
+        </article>
+
+        <article class="panel" style="margin-top:14px">
+            <h2>Add Custom Skill</h2>
+            <p class="muted" style="margin-bottom:12px;font-size:.88rem">Add additional skills beyond the required set.</p>
+            <form class="form-line" th:action="@{/skills/add}" method="post">
+                <label>Skill<input name="name" placeholder="e.g. Docker"></label>
+                <label>Category<input name="category" placeholder="e.g. DevOps"></label>
+                <label>My Level<input name="currentLevel" type="number" min="0" max="5" value="1"></label>
+                <label>Required<input name="requiredLevel" type="number" min="1" max="5" value="3"></label>
+                <button class="btn primary" type="submit">Add Skill</button>
+            </form>
+        </article>
+    </section>
+</main>
+<script th:src="@{/js/app.js}"></script>
+</body>
+</html>

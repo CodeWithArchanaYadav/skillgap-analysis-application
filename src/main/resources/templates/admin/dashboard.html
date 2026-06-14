@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Admin Dashboard | SkillGap Fusion</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="stylesheet" th:href="@{/css/admin.css}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+<main class="app">
+    <aside th:replace="~{admin/fragments :: adminsidebar('dashboard')}"></aside>
+    <section class="content">
+        <header class="topbar">
+            <div>
+                <p class="eyebrow">Admin Panel</p>
+                <h1>Admin Dashboard</h1>
+            </div>
+            <div class="top-actions">
+                <span class="admin-badge">ADMIN</span>
+                <form th:action="@{/logout}" method="post">
+                    <button class="btn danger" type="submit">Logout</button>
+                </form>
+            </div>
+        </header>
+
+        <section class="metrics">
+            <article class="metric admin-metric">
+                <span class="muted">Total Users</span>
+                <strong th:text="${totalUsers}">0</strong>
+                <small class="muted">Registered learners</small>
+            </article>
+            <article class="metric admin-metric">
+                <span class="muted">Total Candidates</span>
+                <strong th:text="${totalCandidates}">0</strong>
+                <small class="muted">Career profiles</small>
+            </article>
+            <article class="metric admin-metric">
+                <span class="muted">Top Score</span>
+                <strong th:text="${#lists.isEmpty(topCandidates) ? '—' : topCandidates[0].score + '%'}"
+                        style="color:var(--ok)">—</strong>
+                <small class="muted">Highest candidate score</small>
+            </article>
+            <article class="metric admin-metric">
+                <span class="muted">Admin Panel</span>
+                <strong style="color:var(--brand)">Active</strong>
+                <small class="muted">Full access mode</small>
+            </article>
+        </section>
+
+        <section class="grid-2" style="margin-top:18px">
+            <!-- Top Candidates -->
+            <article class="panel">
+                <h2>🏆 Top Candidates</h2>
+                <p class="empty-state" th:if="${#lists.isEmpty(topCandidates)}">No candidates yet.</p>
+                <div class="stack" th:if="${!#lists.isEmpty(topCandidates)}">
+                    <div class="item" th:each="c, stat : ${topCandidates}">
+                        <div style="display:flex;align-items:center;gap:10px">
+                            <span class="rank-badge" th:text="${stat.index + 1}">1</span>
+                            <div style="flex:1;min-width:0">
+                                <strong th:text="${c.name}">Name</strong>
+                                <p class="muted" th:text="${c.targetRole}" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Role</p>
+                            </div>
+                            <span class="chip"
+                                  th:classappend="${c.score >= 80 ? ' good' : (c.score >= 60 ? ' warn' : ' bad')}"
+                                  th:text="${c.score + '%'}" style="margin-left:auto;flex-shrink:0">Score</span>
+                        </div>
+                        <!-- Score bar -->
+                        <div class="score-bar-wrap" style="margin-top:6px">
+                            <div class="score-bar-fill"
+                                 th:classappend="${c.score >= 80 ? ' bar-good' : (c.score >= 60 ? ' bar-warn' : ' bar-bad')}"
+                                 th:style="'width:' + ${c.score} + '%'"></div>
+                        </div>
+                    </div>
+                </div>
+                <a class="btn" th:href="@{/admin/candidates}" style="margin-top:12px;display:inline-block">View All →</a>
+            </article>
+
+            <!-- Recent Users -->
+            <article class="panel">
+                <h2>👤 Recent Users</h2>
+                <p class="empty-state" th:if="${#lists.isEmpty(recentUsers)}">No users yet.</p>
+                <div class="stack" th:if="${!#lists.isEmpty(recentUsers)}">
+                    <div class="item" th:each="u : ${recentUsers}">
+                        <div style="display:flex;align-items:center;gap:10px">
+                            <div class="user-avatar" th:text="${#strings.substring(u.name, 0, 1).toUpperCase()}">A</div>
+                            <div>
+                                <strong th:text="${u.name}">Name</strong>
+                                <p class="muted" th:text="${u.email}">Email</p>
+                            </div>
+                            <span class="chip" th:text="${u.role ?: 'USER'}" style="margin-left:auto">USER</span>
+                        </div>
+                    </div>
+                </div>
+                <a class="btn" th:href="@{/admin/users}" style="margin-top:12px;display:inline-block">Manage Users →</a>
+            </article>
+        </section>
+
+        <!-- Score Distribution Chart -->
+        <article class="panel" style="margin-top:18px">
+            <h2>📊 Candidate Score Overview</h2>
+            <canvas id="dashScoreChart" height="90"></canvas>
+        </article>
+
+        <!-- Quick Links -->
+        <section class="panel" style="margin-top:18px">
+            <h2>Quick Actions</h2>
+            <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:10px">
+                <a class="btn primary" th:href="@{/admin/users}">➕ Add / Manage Users</a>
+                <a class="btn primary" th:href="@{/admin/candidates}">🏆 View Top Candidates</a>
+                <a class="btn primary" th:href="@{/admin/analytics}">📊 Analytics</a>
+            </div>
+        </section>
+    </section>
+</main>
+<script th:src="@{/js/app.js}"></script>
+<script th:inline="javascript">
+    const topCandidates = /*[[${topCandidates}]]*/ [];
+    const isDark = document.documentElement.getAttribute('data-theme') !== 'light';
+    const gridColor = isDark ? 'rgba(255,255,255,0.07)' : 'rgba(0,0,0,0.07)';
+
+    if (topCandidates.length) {
+        new Chart(document.getElementById('dashScoreChart'), {
+            type: 'bar',
+            data: {
+                labels: topCandidates.map(c => c.name),
+                datasets: [{
+                    label: 'Score %',
+                    data: topCandidates.map(c => c.score),
+                    backgroundColor: topCandidates.map(c =>
+                        c.score >= 80 ? '#70e39f' : c.score >= 60 ? '#ffcc66' : '#ff7385'),
+                    borderRadius: 6,
+                    borderSkipped: false
+                }]
+            },
+            options: {
+                plugins: { legend: { display: false } },
+                scales: {
+                    x: { grid: { color: gridColor } },
+                    y: { grid: { color: gridColor }, beginAtZero: true, max: 100,
+                         ticks: { callback: v => v + '%' } }
+                }
+            }
+        });
+    }
+</script>
+</body>
+</html>
