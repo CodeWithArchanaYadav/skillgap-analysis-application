@@ -12,8 +12,8 @@ html{
 }
 
 body{
-    background:#050816;
-    color:white;
+    background:#ffffff;
+    color:#1e293b;
     overflow-x:hidden;
 }
 
@@ -26,9 +26,9 @@ body::before{
     right:-150px;
     width:500px;
     height:500px;
-    background:#4f46e5;
-    filter:blur(200px);
-    opacity:.25;
+    background:transparent;
+    filter:none;
+    opacity:0;
     z-index:-1;
 }
 
@@ -39,9 +39,9 @@ body::after{
     left:-150px;
     width:500px;
     height:500px;
-    background:#06b6d4;
-    filter:blur(200px);
-    opacity:.20;
+    background:transparent;
+    filter:none;
+    opacity:0;
     z-index:-1;
 }
 
@@ -869,6 +869,141 @@ background: linear-gradient(
 }
 
 /* ================= FOOTER ================= */
+
+/* Light home page colors */
+.navbar{
+    background:rgba(11, 29, 58, .96);
+    border-bottom:1px solid rgba(255,255,255,.12);
+}
+
+.logo-text h2,
+.nav-links a{
+    color:#ffffff;
+}
+
+.hero-left h1,
+.section-title h2,
+.stat-card h2,
+.feature-card h3,
+.step-card h3,
+.role-card h3,
+.cta-box h2,
+.about-left h3,
+.about-card h3,
+.contact-card h3{
+    color:#173b70;
+}
+
+.hero-left p,
+.hero-features span,
+.section-title p,
+.stat-card p,
+.feature-card p,
+.step-card p,
+.cta-box p,
+.about-left p,
+.about-card p,
+.contact-card p{
+    color:#475569;
+}
+
+.badge,
+.dashboard-preview,
+.stat-card,
+.feature-card,
+.step-card,
+.role-card,
+.about-card,
+.contact-card{
+    background:#ffffff;
+    border-color:#dbe4f0;
+    color:#1e293b;
+}
+
+.badge{
+    color:#334155;
+}
+
+.stat-card{
+    background:#e8f1ff;
+    border:1px solid #9aafce;
+}
+
+.feature-card{
+    background:#e8f7f7;
+    border:1px solid #91b9c3;
+}
+
+.step-card{
+    background:#f0edff;
+    border:1px solid #aa9dcc;
+}
+
+.role-card{
+    border:1px solid #8498b5;
+}
+
+.about-card{
+    background:#fff3e8;
+    border:1px solid #c5a88e;
+}
+
+.contact-card{
+    background:#eee8ff;
+    border:1px solid #9d8bc7;
+}
+
+.roles-grid .role-card:nth-child(5n + 1){
+    background:#eaf2ff;
+}
+
+.roles-grid .role-card:nth-child(5n + 2){
+    background:#e8f8f4;
+}
+
+.roles-grid .role-card:nth-child(5n + 3){
+    background:#fff3e8;
+}
+
+.roles-grid .role-card:nth-child(5n + 4){
+    background:#f2edff;
+}
+
+.roles-grid .role-card:nth-child(5n){
+    background:#fff0f2;
+}
+
+/* Soft color bands distinguish the home page sections */
+.stats-section{
+    background:#f1f6fd;
+    padding-top:36px;
+}
+
+.how-section,
+.about-section{
+    background:#edf4fc;
+}
+
+.roles-section,
+.contact-section{
+    background:#f5f7fb;
+}
+
+.roles-section{
+    background:#eee9f8;
+}
+
+.secondary-btn,
+.login-btn{
+    color:#173b70;
+    border-color:#b9c9df;
+}
+
+.login-btn{
+    color:#fef08a;
+    background:#15803d;
+    border-color:#166534;
+}
 
 .footer{
 
